@@ -16,13 +16,12 @@ class Settings(BaseSettings):
     openai_chat_model: str = "gpt-4o-mini"
     openai_stt_model: str = "whisper-1"
 
-    # Separate TTS provider (optional — falls back to browser TTS if blank)
-    # Set this to an OpenAI key if your primary key is Groq (which has no TTS).
+    # Separate TTS provider (optional)
     openai_tts_key: str = ""
     openai_tts_base_url: str = "https://api.openai.com/v1"
     openai_tts_model: str = "tts-1"
 
-    # Azure Speech (pronunciation assessment + native voices)
+    # Azure Speech
     azure_speech_key: str = ""
     azure_speech_region: str = ""
 
@@ -38,7 +37,6 @@ class Settings(BaseSettings):
 
     @property
     def tts_configured(self) -> bool:
-        """True if any TTS backend is available."""
         return (
             bool(self.azure_speech_key.strip() and self.azure_speech_region.strip())
             or bool(self.openai_tts_key.strip())
@@ -51,10 +49,8 @@ class Settings(BaseSettings):
 
     @property
     def effective_tts_key(self) -> str:
-        """Return the best available TTS key."""
         if self.openai_tts_key.strip():
             return self.openai_tts_key.strip()
-        # Only use the primary key for TTS if it's not a Groq key
         if self.openai_api_key.strip() and "groq" not in self.openai_base_url.lower():
             return self.openai_api_key.strip()
         return ""
@@ -66,6 +62,15 @@ class Settings(BaseSettings):
         if self.openai_api_key.strip() and "groq" not in self.openai_base_url.lower():
             return self.openai_base_url.rstrip("/")
         return self.openai_tts_base_url.rstrip("/")
+
+    def get_database_url(self) -> str:
+        """Normalize database URL — Render provides postgres:// but psycopg needs postgresql+psycopg://"""
+        url = self.database_url
+        if url.startswith("postgres://"):
+            url = url.replace("postgres://", "postgresql+psycopg://", 1)
+        elif url.startswith("postgresql://") and "+psycopg" not in url:
+            url = url.replace("postgresql://", "postgresql+psycopg://", 1)
+        return url
 
 
 settings = Settings()

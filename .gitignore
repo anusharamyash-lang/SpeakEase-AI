@@ -22,3 +22,5 @@ coverage/
 *.wav
 *.mp3
 *.webm
+.vercel
+.env*
