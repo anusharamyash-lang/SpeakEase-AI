@@ -5,9 +5,6 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    // SPA fallback — serves index.html for every non-asset URL so that
-    // React Router can handle /register, /chat/:id, etc.
-    historyApiFallback: true,
     proxy: {
       '/api': {
         target: 'http://localhost:8000',
@@ -18,5 +15,9 @@ export default defineConfig({
         ws: true,
       },
     },
+  },
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
   },
 })
