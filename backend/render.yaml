@@ -1,12 +1,12 @@
 services:
   - type: web
-    name: speakease-api
+    name: speakease-ai-1
     runtime: python
     region: singapore
     plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
-    startCommand: bash start.sh
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: ENVIRONMENT
         value: production

@@ -1,0 +1,5 @@
+# Keep shell scripts with Unix line endings always
+*.sh text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
