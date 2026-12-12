@@ -11,9 +11,9 @@ services:
       - key: ENVIRONMENT
         value: production
       - key: DATABASE_URL
-        sync: false
+        value: postgresql+psycopg://speakease_db_user:4b5eIS0yaE19zEDbftjMcWMPPLW8ieJD@dpg-dce43olg1s2s73bjt1lg-a/speakease_db
       - key: JWT_SECRET
-        generateValue: true
+        value: speakease-production-secret-2024-xK9mN3pQ
       - key: OPENAI_API_KEY
         sync: false
       - key: OPENAI_BASE_URL
@@ -29,4 +29,4 @@ services:
       - key: AZURE_SPEECH_REGION
         sync: false
       - key: CORS_ORIGINS
-        sync: false
+        value: https://speakease-ai.vercel.app,https://frontend-anusha25.vercel.app
