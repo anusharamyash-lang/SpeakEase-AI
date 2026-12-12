@@ -7,7 +7,7 @@
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "env": {
-    "VITE_API_URL": "https://speakease-ai-3q3q.onrender.com/api",
-    "VITE_WS_URL": "wss://speakease-ai-3q3q.onrender.com"
+    "VITE_API_URL": "https://speakease-ai-1-s4mj.onrender.com/api",
+    "VITE_WS_URL": "wss://speakease-ai-1-s4mj.onrender.com"
   }
 }
